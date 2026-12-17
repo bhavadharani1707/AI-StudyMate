@@ -48,28 +48,7 @@ AI StudyMate is an AI-powered learning application that uses students' PDF mater
 9. **Progress Tracking:** Evaluate quiz results and identify weak topics using SQLite.
 
 ### Architecture Diagram
-
-```mermaid
-flowchart TD
-A[Student] --> B[Streamlit UI]
-B --> C[PDF Upload]
-C --> D[Text Extraction]
-D --> E[Text Chunking]
-E --> F[Embedding Generation]
-F --> G[ChromaDB Vector Database]
-
-H[Student Question] --> I[Similarity Search]
-G --> I
-I --> J[Relevant Context Retrieval]
-J --> K[RAG Pipeline]
-K --> L[LLM API]
-L --> M[Answer with Source Citations]
-
-J --> N[Summary and Quiz Generation]
-N --> O[Flashcards and Quiz Evaluation]
-O --> P[SQLite]
-P --> Q[Learning Progress Tracking]
-```
+![AI StudyMate Architecture Diagram](<AI StudyMate Architecture Flow.png>)
 
 ## 4. Data and Testing
 
