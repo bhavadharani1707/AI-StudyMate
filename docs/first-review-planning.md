@@ -27,7 +27,7 @@ AI StudyMate is an AI-powered learning application that uses students' PDF mater
 | Python | Backend development |
 | Streamlit | User interface |
 | LLM API | AI-based answer generation |
-| PyMuPDF | PDF text extraction |
+| pypdf | PDF text extraction |
 | Sentence Transformers | Text embedding generation |
 | ChromaDB | Vector database and similarity search |
 | SQLite | Storing quiz scores and progress |
