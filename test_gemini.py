@@ -1,26 +1,37 @@
-
 import os
+import time
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
-# Load the API key from .env
-load_dotenv()
+load_dotenv(override=True)
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-api_key = os.getenv("GEMINI_API_KEY")
+http_kwargs = {"timeout": 30000}  # 30 seconds in milliseconds
+if hasattr(types, "HttpRetryOptions"):
+    http_kwargs["retry_options"] = types.HttpRetryOptions(attempts=1)
 
-if not api_key:
-    print("API key not found. Check your .env file.")
-else:
+client = genai.Client(
+    api_key=api_key,
+    http_options=types.HttpOptions(**http_kwargs),
+)
+
+models_to_test = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-helium",
+]
+
+for model_name in models_to_test:
+    print(f"\nTesting: {model_name} ...")
+    start = time.time()
     try:
-        client = genai.Client(api_key=api_key)
-
         response = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents="Explain Artificial Intelligence in two simple sentences."
+            model=model_name,
+            contents="Reply with only: OK",
         )
-
-        print("Gemini is working!")
-        print(response.text)
-
+        elapsed = time.time() - start
+        print(f"  SUCCESS in {elapsed:.2f}s -> Reply: {response.text!r}")
     except Exception as e:
-        print("Error:", e)
+        elapsed = time.time() - start
+        print(f"  FAILED in {elapsed:.2f}s -> {type(e).__name__}: {e}")
